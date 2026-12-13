@@ -20,7 +20,7 @@ export const featuredSlugs = [
   "grandma-bailey",
   "stacey-solomon-wedding",
   "tia-mowry-christmas",
-  "tammin-sursok-photobook",
+  "ai-hackathon",
   "ninja-horse",
   "kiki",
   "vacuum",
