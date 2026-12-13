@@ -66,5 +66,29 @@ html.lenis, html.lenis body { height: auto; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* "Start here" tile: a thin light that circles the tile's edge, over a faint
+   hairline, and a slow sheen across its label. Both in the site's white. */
+@property --cue-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes cue-orbit { to { --cue-a: 360deg; } }
+@keyframes cue-sheen { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(220%); } }
+.cue-orbit {
+  padding: 2.5px;
+  background:
+    conic-gradient(from var(--cue-a), transparent 0 50%, rgb(255 255 255 / 0.35) 72%, #fff 90%, transparent 100%),
+    linear-gradient(rgb(255 255 255 / 0.22) 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: cue-orbit 4s linear infinite;
+}
+/* The same light, wider and blurred: a soft glow that spills into the tile. */
+.cue-glow { filter: blur(8px); opacity: 0.9; }
+.cue-glow .cue-orbit { padding: 8px; background: conic-gradient(from var(--cue-a), transparent 0 60%, #fff 90%, transparent 100%); }
+.cue-label::after {
+  content: ""; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(0 0 0 / 0.12), transparent);
+  animation: cue-sheen 4s var(--ease-out-expo) infinite;
+}
+
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }

@@ -84,15 +84,22 @@ export default function WorkTile({ work, onOpen, active, ref: tileRef }: Props) 
           <AiBadges labels={ai} />
         </div>
       )}
-      {(work.featured || work.highlight) && (
+      {work.cue && (
+        <>
+          <span aria-hidden className="cue-glow pointer-events-none absolute inset-0">
+            <span className="cue-orbit absolute inset-0" />
+          </span>
+          <span aria-hidden className="cue-orbit pointer-events-none absolute inset-0" />
+        </>
+      )}
+      {(work.cue || work.highlight) && (
         <div className="pointer-events-none absolute left-2 top-2 flex flex-col items-start gap-1 md:left-3 md:top-3">
-          {work.featured && (
-            <span className="flex items-center gap-1.5 rounded-full bg-white px-2 py-1 text-[11px] font-medium leading-none tracking-tight text-black">
-              <span aria-hidden className="relative flex size-1.5">
-                <span className="absolute inset-0 rounded-full bg-black/60 motion-safe:animate-ping" />
-                <span className="relative size-1.5 rounded-full bg-black" />
+          {work.cue && (
+            <span className="cue-label relative flex items-center gap-1.5 overflow-hidden rounded-full bg-white py-1 pl-1.5 pr-2.5 text-[11px] font-medium leading-none tracking-tight text-black">
+              <span className="flex size-3.5 items-center justify-center rounded-full bg-black text-white">
+                <svg aria-hidden width="6" height="6" viewBox="0 0 6 6" fill="currentColor"><path d="M1 .6v4.8L5.2 3 1 .6Z" /></svg>
               </span>
-              {work.featured}
+              {work.cue}
             </span>
           )}
           {work.highlight && (
@@ -115,14 +122,14 @@ export default function WorkTile({ work, onOpen, active, ref: tileRef }: Props) 
         href={work.link}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${work.featured ? `${work.featured}: ` : ""}${work.title} — ${work.description}${work.highlight ? ` · ${work.highlight.text}` : ""}${ai.length ? ` · ${ai.join(", ")}` : ""} (opens ${site} in a new tab)`}
+        aria-label={`${work.cue ? `${work.cue}: ` : ""}${work.title} — ${work.description}${work.highlight ? ` · ${work.highlight.text}` : ""}${ai.length ? ` · ${ai.join(", ")}` : ""} (opens ${site} in a new tab)`}
       >
         {body}
       </motion.a>
     );
 
   return (
-    <motion.button {...shared} ref={tileRef as Ref<HTMLButtonElement>} type="button" onClick={() => onOpen(work)} aria-label={`${work.featured ? `${work.featured}: ` : ""}${work.title} — ${work.description}${work.highlight ? ` · ${work.highlight.text}` : ""}${ai.length ? ` · ${ai.join(", ")}` : ""}`}>
+    <motion.button {...shared} ref={tileRef as Ref<HTMLButtonElement>} type="button" onClick={() => onOpen(work)} aria-label={`${work.cue ? `${work.cue}: ` : ""}${work.title} — ${work.description}${work.highlight ? ` · ${work.highlight.text}` : ""}${ai.length ? ` · ${ai.join(", ")}` : ""}`}>
       {body}
     </motion.button>
   );

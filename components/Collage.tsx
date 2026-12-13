@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { categories, works, type Category, type Work } from "@/content/works";
+import { categories, featuredSlugs, featuredWorks, works, type Filter, type Work } from "@/content/works";
 import WorkTile from "./WorkTile";
 import Lightbox from "./Lightbox";
 import CategoryBar from "./CategoryBar";
@@ -16,28 +16,37 @@ const COLS = {
 type Bp = keyof typeof COLS;
 const bpNow = (): Bp => (matchMedia("(min-width: 1024px)").matches ? "lg" : matchMedia("(min-width: 768px)").matches ? "md" : "sm");
 
-/** Featured works first, the rest in a new random order. */
-function shuffled(list: Work[]) {
-  const rest = list.filter((w) => !w.featured);
-  for (let i = rest.length - 1; i > 0; i--) {
+function shuffle<T>(list: T[]) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [rest[i], rest[j]] = [rest[j], rest[i]];
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  return [...list.filter((w) => w.featured), ...rest];
+  return a;
 }
 
-const isCategory = (v: string | null): v is Category => categories.some((c) => c.id === v);
+/** "All" view: the featured works first, in their fixed order, then the rest shuffled. */
+function withFeaturedFirst(list: Work[]) {
+  return [...featuredWorks, ...shuffle(list.filter((w) => !featuredSlugs.includes(w.slug)))];
+}
+
+const isFilter = (v: string | null): v is Filter => v === "featured" || categories.some((c) => c.id === v);
 
 export default function Collage({ show }: { show: boolean }) {
   const [open, setOpen] = useState<Work | null>(null);
   const close = useCallback(() => setOpen(null), []);
 
   // The selected category, kept in ?c=.
-  const [active, setActive] = useState<Category | null>(null);
+  const [active, setActive] = useState<Filter | null>(null);
 
   // Server render keeps the file order; the browser shuffles it before the intro ends.
+  // "All" shows featured works first, in fixed order; a chosen category is plain random.
   const [order, setOrder] = useState(works);
-  useEffect(() => setOrder(shuffled(works)), []);
+  const [plain, setPlain] = useState(works);
+  useEffect(() => {
+    setOrder(withFeaturedFirst(works));
+    setPlain(shuffle(works));
+  }, []);
 
   // Size slider: 0 = the breakpoint's default, +1 = one column fewer (bigger), -1 = one more.
   const [bp, setBp] = useState<Bp | null>(null);
@@ -53,10 +62,10 @@ export default function Collage({ show }: { show: boolean }) {
 
   useEffect(() => {
     const c = new URLSearchParams(location.search).get("c");
-    if (isCategory(c)) setActive(c);
+    if (isFilter(c)) setActive(c);
   }, []);
 
-  const select = useCallback((c: Category | null) => {
+  const select = useCallback((c: Filter | null) => {
     setActive(c);
     const url = new URL(location.href);
     if (c) url.searchParams.set("c", c);
@@ -65,7 +74,8 @@ export default function Collage({ show }: { show: boolean }) {
     if (matchMedia("(max-width: 767px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  const shown = active ? order.filter((w) => w.category === active) : order;
+  const shown =
+    active === "featured" ? featuredWorks : active ? plain.filter((w) => w.category === active) : order;
 
   return (
     <main id="main" className="@container px-1 pb-1 pt-[5.25rem] md:px-1.5 md:pb-1.5 md:pt-14">

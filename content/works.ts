@@ -13,7 +13,22 @@ export const categories = [
   { id: "art", label: "Art Projects" },
 ] as const;
 
+/** The "Featured" filter: its own button in the bar, in this exact order (not
+ *  shuffled), and pinned first in "All". A work keeps its normal category too. */
+export const featuredSlugs = [
+  "video-editor-promo",
+  "grandma-bailey",
+  "stacey-solomon-wedding",
+  "tia-mowry-christmas",
+  "tammin-sursok-photobook",
+  "ninja-horse",
+  "kiki",
+  "vacuum",
+];
+
 export type Category = (typeof categories)[number]["id"];
+
+export type Filter = Category | "featured";
 
 export const categoryLabel = (id: Category) => categories.find((c) => c.id === id)!.label;
 
@@ -37,9 +52,9 @@ export type Work = {
   link?: string;
   /** No loop file in /public/works: the tile shows only the poster (<slug>.jpg). */
   posterOnly?: boolean;
-  /** Pinned first in the collage (the rest is shuffled on every visit) and
-   *  marked with this label, e.g. "Start here". */
-  featured?: string;
+  /** Marks the one tile to watch first: a light that circles the tile's edge
+   *  and a label in its top-left corner with this text, e.g. "Start here". */
+  cue?: string;
   /** The one number or win worth seeing before the click, shown as a small tag
    *  on the tile: views, an award, a fund. Keep it short: "151K views". */
   highlight?: { icon: "views" | "likes" | "award"; text: string };
@@ -60,6 +75,7 @@ export function linkSite(url: string) {
     "youtube.com": "YouTube",
     "youtu.be": "YouTube",
     "vimeo.com": "Vimeo",
+    "drive.google.com": "Google Drive",
   };
   return known[host] ?? host;
 }
@@ -80,7 +96,7 @@ export const works: Work[] = [
   { slug: "homeinbloom-god-vo", title: "Home in Bloom × Mixtiles", description: "God VO with a trivia-show narrator, over a creator's gallery wall. Mixtiles ad.", year: "2026", category: "mixtiles", size: "tall", full: "/works/full/homeinbloom-god-vo.mp4", ai: "AI voiceover" },
   { slug: "grandma-recipes-god-vo", title: "Grandma's Recipes", description: "God VO for AI recipe art. Mixtiles ad.", year: "2026", category: "mixtiles", size: "tall", full: "/works/full/grandma-recipes-god-vo.mp4", ai: ["AI voiceover", "AI visuals"] },
   { slug: "grandma-bailey", title: "Grandma Rita & Bailey", description: "Shot and edited for Shelly Dog.", year: "2026", category: "clients", size: "tall", link: "https://www.instagram.com/reel/DYcdeSHsZxK/", highlight: { icon: "views", text: "151K views" } },
-  { slug: "video-editor-promo", title: "I'm a Video Editor", description: "Self-promo reel.", year: "2026", category: "social", size: "tall", link: "https://www.instagram.com/reel/DTdZRukjdMk/", featured: "Start here", highlight: { icon: "views", text: "63.1K views" } },
+  { slug: "video-editor-promo", title: "I'm a Video Editor", description: "Self-promo reel.", year: "2026", category: "social", size: "tall", link: "https://www.instagram.com/reel/DTdZRukjdMk/", cue: "Start here", highlight: { icon: "views", text: "63.1K views" } },
   { slug: "yalla-relocation", title: "Yalla Relocation", description: "Paris relocation series, episode 3.", year: "2026", category: "social", size: "tall", link: "https://www.instagram.com/reel/DffVqN7M9Yx/" },
   { slug: "pirate-catcalling", title: "In the End It Doesn't Matter", description: "A pirate on a motorbike, on catcalling.", year: "2026", category: "social", size: "tall", link: "https://www.instagram.com/reel/DbZ_ttMtoDF/" },
   { slug: "omri-harari-brown", title: "Omri Harari: Brown Suit", description: "Groom styling look. 22.7K views on Instagram.", year: "2026", category: "clients", size: "tall", link: "https://www.instagram.com/reel/Dd8dSJ2Nc4k/" },
@@ -89,12 +105,14 @@ export const works: Work[] = [
   { slug: "ai-hackathon", title: "AI Templates Hackathon", description: "AI travel posters and AI voiceover.", year: "2026", category: "mixtiles", size: "tall", full: "/works/full/ai-hackathon.mp4", ai: ["AI voiceover", "AI visuals"] },
   { slug: "ninja-horse", title: "Ninja Horse", description: "Instagram reel.", year: "2025", category: "social", size: "tall", link: "https://www.instagram.com/reel/DQTyVC3itMv/" },
   { slug: "save-the-date", title: "Save The Date", description: "Our wedding save-the-date reel.", year: "2025", category: "social", size: "tall", link: "https://www.instagram.com/reel/DMvMfz0tliP/" },
-  { slug: "kiki", title: "Kiki", description: "Documentary.", year: "2023", category: "films", size: "big", full: "https://vimeo.com/1057333638", highlight: { icon: "award", text: "Audience Choice · Doc-Aviv" } },
+  { slug: "kiki", title: "Kiki", description: "Documentary.", year: "2023", category: "films", size: "big", full: "/works/full/kiki.mp4", highlight: { icon: "award", text: "Audience Choice · Doc-Aviv" } },
   { slug: "vacuum", title: "Vacuum", description: "Short film.", year: "2024", category: "films", size: "wide", link: "https://www.instagram.com/stories/highlights/17900926971014610/", highlight: { icon: "award", text: "New Fund for Cinema & TV" } },
   { slug: "odd-or-pair", title: "Odd or Pair", description: "Short documentary. Bezalel.", year: "2022", category: "films", size: "wide", full: "https://vimeo.com/691631811", posterOnly: true },
-  { slug: "dont-be-a-fish", title: "Don't Be a Fish", description: "Short film. Written, directed and edited.", year: "2022", category: "films", size: "tall", full: "https://vimeo.com/775973776" },
-  { slug: "society-of-spectacles", title: "Society of Spectacles", description: "Video art. Bezalel.", year: "2021", category: "art", size: "wide", full: "https://vimeo.com/731561394" },
-  { slug: "i-wish", title: "I WISH", description: "Video art. Bezalel.", year: "2021", category: "art", size: "wide", full: "https://vimeo.com/731561698" },
-  { slug: "love", title: "Love", description: "Video art. Love, through a partner's eyes. Bezalel.", year: "2023", category: "art", size: "wide", full: "https://vimeo.com/775958232" },
+  { slug: "dont-be-a-fish", title: "Don't Be a Fish", description: "Short film. Written, directed and edited.", year: "2022", category: "films", size: "wide", link: "https://www.instagram.com/p/CltwA9ZgbXn/" },
+  { slug: "society-of-spectacles", title: "Society of Spectacles", description: "Video art. Bezalel.", year: "2021", category: "art", size: "wide", full: "https://www.youtube.com/watch?v=t7yNxYiTgnE" },
+  { slug: "i-wish", title: "I WISH", description: "Video art. Bezalel.", year: "2021", category: "art", size: "wide", full: "https://www.youtube.com/watch?v=15r3xEG008I" },
+  { slug: "love", title: "Love", description: "Video art. Love, through a partner's eyes. Bezalel.", year: "2023", category: "art", size: "wide", full: "/works/full/love.mp4" },
   { slug: "stream", title: "STREAM", description: "Video installation. Bezalel.", year: "2023", category: "art", size: "tall", link: "https://www.instagram.com/reel/CtaOmVQoz4O/" },
 ];
+
+export const featuredWorks = featuredSlugs.map((slug) => works.find((w) => w.slug === slug)!);

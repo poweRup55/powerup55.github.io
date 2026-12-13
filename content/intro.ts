@@ -17,7 +17,7 @@ export type IntroVideo = {
 };
 
 export const intro: { video: IntroVideo | null } = {
-  // Take B, Seedance 2.5 final, 3s at 12fps, with sound (room tone, blink, inhale).
+  // Take B, Seedance 2.5 final, 3s at 12fps, (played muted).
   video: {
     src: "/intro/head.mp4",
     packed: "/intro/head-packed.mp4",

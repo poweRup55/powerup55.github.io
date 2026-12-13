@@ -100,11 +100,9 @@ export default function Intro({ onReveal, onDone }: { onReveal: (blend: boolean)
         } else if (t >= (v.duration || 3) - REVEAL_LEAD) reveal(true);
         if (!done.current) raf = requestAnimationFrame(tick);
       };
-      // Browsers block sound until the visitor has interacted with the site;
-      // when that happens the intro still plays, just silent.
-      v.muted = false;
+      // The intro plays silent.
+      v.muted = true;
       v.play()
-        .catch(() => { v.muted = true; return v.play(); })
         .then(() => { raf = requestAnimationFrame(tick); })
         .catch(finish);
       return () => {
