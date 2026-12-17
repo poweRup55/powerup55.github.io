@@ -8,3 +8,4 @@ scripts/source
 .claude/
 # Private notes: never commit to this public repo
 WORKS_INVENTORY.md
+picker/
