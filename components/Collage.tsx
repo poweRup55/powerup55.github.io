@@ -6,6 +6,7 @@ import WorkTile from "./WorkTile";
 import Lightbox from "./Lightbox";
 import CategoryBar from "./CategoryBar";
 import SizeSlider from "./SizeSlider";
+import ScrollCue from "./ScrollCue";
 import { packCollage } from "./packCollage";
 
 // Columns per breakpoint: the default, and how far the size slider can go.
@@ -82,6 +83,7 @@ export default function Collage({ show }: { show: boolean }) {
           onChange={(v) => setSize(v)}
         />
       )}
+      {range && <ScrollCue show={show} />}
       <Lightbox work={open} onClose={close} />
     </main>
   );
