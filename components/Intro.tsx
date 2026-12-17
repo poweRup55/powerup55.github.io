@@ -195,6 +195,7 @@ export default function Intro({ onReveal, onDone }: { onReveal: (blend: boolean)
       <button
         type="button"
         autoFocus
+        aria-label="Skip intro"
         onClick={finish}
         className="absolute bottom-3 right-4 -m-3 p-3 text-[12px] tracking-tight text-white/70 transition-colors hover:text-white md:bottom-4 md:right-6"
       >

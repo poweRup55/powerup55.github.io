@@ -14,6 +14,8 @@ export default function Home() {
 
   useEffect(() => {
     setPlayIntro(true);
+    // Left in the browser by an older version of the site; the privacy page no longer lists it.
+    localStorage.removeItem("intro-seen");
   }, []);
 
   const done = () => {

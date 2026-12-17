@@ -18,6 +18,8 @@ export default function SizeSlider({ show, value, min, max, onChange }: Props) {
   // a fixed element to the wrapper instead of the screen.
   return createPortal(
     <motion.div
+      role="region"
+      aria-label="Preview size controls"
       // Outside the page wrapper, so it needs its own inert during the intro.
       inert={!show}
       initial={{ opacity: 0 }}

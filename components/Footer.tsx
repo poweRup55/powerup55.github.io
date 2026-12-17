@@ -9,10 +9,10 @@ export default function Footer() {
       </p>
       <nav aria-label="Legal" className="flex gap-5">
         <Link href="/accessibility" className="-m-2 p-2 underline-offset-4 hover:text-white hover:underline">
-          Accessibility · נגישות
+          Accessibility · <span lang="he">נגישות</span>
         </Link>
         <Link href="/privacy" className="-m-2 p-2 underline-offset-4 hover:text-white hover:underline">
-          Privacy · פרטיות
+          Privacy · <span lang="he">פרטיות</span>
         </Link>
       </nav>
     </footer>

@@ -90,5 +90,8 @@ html.lenis, html.lenis body { height: auto; }
   animation: cue-sheen 4s var(--ease-out-expo) infinite;
 }
 
+/* "Pause videos" also stops the cue's light and sheen. */
+.motion-paused .cue-orbit, .motion-paused .cue-label::after { animation-play-state: paused; }
+
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; } }

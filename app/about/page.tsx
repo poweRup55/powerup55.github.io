@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import HeadLoop from "@/components/HeadLoop";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = { title: "About — Yehonatan Koritny" };
@@ -48,18 +49,7 @@ export default function About() {
 
       <section className="grid content-start gap-10 text-[13px] [animation-delay:120ms] animate-[rise_0.9s_cubic-bezier(0.16,1,0.3,1)_both] md:col-span-4 md:col-start-9">
         <div className="-mb-2 w-44 md:w-52" aria-hidden>
-          <video
-            className="w-full mix-blend-screen motion-reduce:hidden"
-            src="/about/head-float.mp4"
-            poster="/about/head-float.jpg"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hidden w-full mix-blend-screen motion-reduce:block" src="/about/head-float.jpg" alt="" />
+          <HeadLoop />
         </div>
         <div>
           <h2 className="mb-3 text-white/60">Selected clients</h2>

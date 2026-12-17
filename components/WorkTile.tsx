@@ -51,7 +51,7 @@ export default function WorkTile({ work, cell, onOpen, active, ref: tileRef }: P
     variants: { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } } },
     // Filtered out: a plain fade while the rest close the gap.
     exit: { opacity: 0, transition: { duration: 0.3 } },
-    className: `tile group relative overflow-hidden bg-neutral-950 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white ${cell ? "" : span[work.size]}`,
+    className: `tile group relative overflow-hidden bg-neutral-950 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white ${paused ? "motion-paused" : ""} ${cell ? "" : span[work.size]}`,
     style: cell && { gridColumn: `${cell.x + 1} / span ${cell.w}`, gridRow: `${cell.y + 1} / span ${cell.h}` },
   };
 
@@ -69,7 +69,7 @@ export default function WorkTile({ work, cell, onOpen, active, ref: tileRef }: P
         onPlaying={() => setReady(true)}
         className={`media absolute inset-0 h-full w-full object-cover transition-[opacity,filter] duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
       />
-      <div className="caption pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-2 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-3 md:p-4">
+      <div className="caption pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-2 bg-gradient-to-t from-black/85 via-black/70 via-75% to-transparent p-3 pt-12 md:p-4 md:pt-12">
         <div className="min-w-0 flex-1">
           <p className="mb-1 text-[11px] leading-none text-white/75">
             {categoryLabel(work.category)} · {work.year}
@@ -83,6 +83,7 @@ export default function WorkTile({ work, cell, onOpen, active, ref: tileRef }: P
       {ai && (
         <div className="pointer-events-none absolute bottom-2 right-2 md:bottom-3 md:right-3">
           <AiBadge />
+          <span className="sr-only">Made with AI</span>
         </div>
       )}
       {work.cue && (
@@ -114,9 +115,10 @@ export default function WorkTile({ work, cell, onOpen, active, ref: tileRef }: P
     </>
   );
 
+  // The button is named by its own text, so the spoken name matches what is shown.
   // Every work plays in the popup: a tile never leads to another site or app.
   return (
-    <motion.button {...shared} ref={tileRef as Ref<HTMLButtonElement>} type="button" onClick={() => onOpen(work)} aria-label={`${work.cue ? `${work.cue}: ` : ""}${work.title} — ${work.description}${work.highlight ? ` · ${work.highlight.text}` : ""}${ai ? " · Made with AI" : ""}`}>
+    <motion.button {...shared} ref={tileRef as Ref<HTMLButtonElement>} type="button" onClick={() => onOpen(work)}>
       {body}
     </motion.button>
   );
