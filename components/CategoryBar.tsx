@@ -45,7 +45,8 @@ export default function CategoryBar({ show, active, onSelect }: Props) {
       aria-label="Filter work by category"
       initial={{ opacity: 0 }}
       animate={{ opacity: show ? 1 : 0 }}
-      transition={{ duration: 0.8, delay: show ? 0.5 : 0 }}
+      // Waits for the page's 1s fade-in, which holds the menu under the nav's gradient.
+      transition={{ duration: 0.8, delay: show ? 1 : 0 }}
       className={`no-scrollbar fixed inset-x-0 top-9 z-40 flex gap-5 overflow-x-auto px-4 text-[13px] tracking-tight mix-blend-difference
         md:inset-x-auto md:left-1/2 md:top-4 md:-translate-x-1/2 md:gap-6 md:overflow-visible md:px-0 ${show ? "" : "pointer-events-none"}`}
     >

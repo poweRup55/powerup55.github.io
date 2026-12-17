@@ -53,7 +53,9 @@ export default function Home() {
         // Keyboard and screen readers stay on the intro until it is over.
         inert={playIntro !== false}
         initial={{ opacity: 0, filter: "blur(12px)" }}
-        animate={revealed ? { opacity: 1, filter: "blur(0px)" } : {}}
+        // Drop the filter once the fade is over: even blur(0px) traps the fixed category
+        // menu inside this wrapper, under the nav's gradient and scrolling with the page.
+        animate={revealed ? { opacity: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } } : {}}
         transition={{ duration: 1, ease: [0.33, 1, 0.68, 1] }}
       >
         <Collage show={revealed} />
