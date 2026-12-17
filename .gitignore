@@ -9,3 +9,25 @@ scripts/source
 # Private notes: never commit to this public repo
 WORKS_INVENTORY.md
 picker/
+# Hidden Mixtiles works, kept off the public site. To show one again, delete its lines here and commit its files.
+public/works/adrielaa-unboxing.*
+public/works/adrielaa-unboxing-sm.*
+public/works/full/adrielaa-unboxing.*
+public/works/nyc-mom-studio.*
+public/works/nyc-mom-studio-sm.*
+public/works/full/nyc-mom-studio.*
+public/works/tia-mowry-christmas.*
+public/works/tia-mowry-christmas-sm.*
+public/works/full/tia-mowry-christmas.*
+public/works/idea-dad-empty-wall.*
+public/works/idea-dad-empty-wall-sm.*
+public/works/full/idea-dad-empty-wall.*
+public/works/fiona-growing-up.*
+public/works/fiona-growing-up-sm.*
+public/works/full/fiona-growing-up.*
+public/works/tia-mowry-god-vo.*
+public/works/tia-mowry-god-vo-sm.*
+public/works/full/tia-mowry-god-vo.*
+public/works/rebecca-judd-wall.*
+public/works/rebecca-judd-wall-sm.*
+public/works/full/rebecca-judd-wall.*
