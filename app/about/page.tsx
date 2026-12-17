@@ -28,24 +28,21 @@ export default function About() {
     <main id="main" className="mx-auto grid min-h-dvh max-w-6xl grid-cols-1 gap-12 px-4 pb-16 pt-28 text-[15px] leading-relaxed tracking-tight md:grid-cols-12 md:px-6 md:pt-40">
       <section className="animate-[rise_0.9s_cubic-bezier(0.16,1,0.3,1)_both] md:col-span-7">
         <h1 className="text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[1.15] tracking-[-0.02em]">
-          I&apos;m Yonatan, a video editor and content creator. I make social videos, ads and short
-          films, and I like a cut that moves fast and still feels human.
+          I&apos;m Yonatan, a creator. I like making things, and finding out what new tools let me
+          make.
         </h1>
         <div className="mt-8 max-w-xl space-y-4 text-white/60">
           <p>
-            I have a double B.A. in Computer Science and Media, and more than seven years behind
-            the timeline. I started with short films and documentaries at Bezalel, then moved into
-            social content, where most of my work lives today.
+            I studied computer science and art at the same time, and I still work somewhere between
+            the two. I&apos;m curious about technology, mostly for what it opens up: an image I
+            couldn&apos;t have shot, or an idea that used to be too big to try.
           </p>
           <p>
-            I edit, shoot, grade and design sound. I also use AI tools where they help: graphics,
-            voiceover, fast variations. I like being involved from the first idea to the final
-            export, so the video works for the platform it&apos;s made for.
+            AI is a big part of how I create now. I experiment with it, build my own ways of working
+            with it, and mix it with footage, sound and editing. The tools keep changing. What I look
+            for stays the same: something that makes you feel, laugh or look twice.
           </p>
-          <p>
-            I work with brands, creators, nonprofits and filmmakers. Available for selected
-            freelance projects.
-          </p>
+          <p>If you have an idea you&apos;d like to try, email me.</p>
         </div>
       </section>
 

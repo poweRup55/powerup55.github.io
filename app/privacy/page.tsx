@@ -20,8 +20,8 @@ export default function Privacy() {
             </li>
             <li>כמו בכל אתר, שרת האחסון רושם מידע טכני (כמו כתובת IP וסוג הדפדפן) לצורכי אבטחה ותפעול.</li>
             <li>
-              סרטונים מ-YouTube (במצב פרטיות מוגברת) או מ-Vimeo נטענים רק כשאתם פותחים אותם, ועליהם חלה מדיניות
-              הפרטיות של אותם אתרים. כך גם קישורים לרשתות חברתיות.
+              הסרטונים מתנגנים מהאתר הזה. סרטון אחד (Odd or Pair) נטען מ-Vimeo, רק כשאתם פותחים אותו, ועליו חלה
+              מדיניות הפרטיות של Vimeo. על הקישור לאינסטגרם בעמוד About חלה מדיניות הפרטיות של אינסטגרם.
             </li>
             <li>אם תכתבו לי במייל, אשתמש בפרטים רק כדי לענות לכם.</li>
           </ul>
@@ -42,8 +42,8 @@ export default function Privacy() {
             </li>
             <li>Like any website, the hosting provider logs technical data (such as IP address and browser) for security and operations.</li>
             <li>
-              Videos from YouTube (privacy-enhanced mode) or Vimeo load only when you open them, under those sites’
-              privacy policies. The same goes for links to social networks.
+              Videos play from this site. One (Odd or Pair) loads from Vimeo, only when you open it, under Vimeo’s
+              privacy policy. The Instagram link on the About page is under Instagram’s.
             </li>
             <li>If you email me, I use your details only to reply.</li>
           </ul>

@@ -5,11 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import type { Work } from "@/content/works";
 
 function embedUrl(url: string) {
-  const yt = url.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
-  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&cc_load_policy=1`;
   const vm = url.match(/vimeo\.com\/(\d+)/);
-  if (vm) return `https://player.vimeo.com/video/${vm[1]}?autoplay=1&dnt=1`;
-  return null;
+  return vm ? `https://player.vimeo.com/video/${vm[1]}?autoplay=1&dnt=1&title=0&byline=0&portrait=0` : null;
 }
 
 export default function Lightbox({ work, onClose }: { work: Work | null; onClose: () => void }) {
@@ -94,6 +91,8 @@ export default function Lightbox({ work, onClose }: { work: Work | null; onClose
                 src={embed}
                 title={`${work.title} (video player)`}
                 className="aspect-video max-h-[calc(100dvh-9rem)] w-full max-w-6xl"
+                // No allow-popups or allow-top-navigation: the player's own links can't leave this site.
+                sandbox="allow-scripts allow-same-origin"
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowFullScreen
                 onClick={(e) => e.stopPropagation()}
@@ -103,6 +102,7 @@ export default function Lightbox({ work, onClose }: { work: Work | null; onClose
                 src={full}
                 autoPlay
                 controls
+                loop={!work.full}
                 playsInline
                 onClick={(e) => e.stopPropagation()}
                 aria-label={work.title}

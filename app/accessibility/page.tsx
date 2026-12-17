@@ -58,8 +58,7 @@ export default function Accessibility() {
           <h2>סייגים לנגישות</h2>
           <p>
             למרות המאמצים, ייתכן שחלקים באתר עדיין אינם נגישים במלואם. בפרט, חלק מהעבודות הן סרטונים שהופקו
-            עבור לקוחות, וייתכן שאין בהם עדיין כתוביות. סרטונים המוטמעים מ-YouTube או מ-Vimeo מוצגים בנגן
-            של אותם אתרים. אם אתם צריכים כתוביות, תמליל או תיאור של עבודה מסוימת, פנו אליי ואשמח לספק אותם.
+            עבור לקוחות, וייתכן שאין בהם עדיין כתוביות. הסרטון Odd or Pair מוצג בנגן של Vimeo. אם אתם צריכים כתוביות, תמליל או תיאור של עבודה מסוימת, פנו אליי ואשמח לספק אותם.
           </p>
 
           <h2>נתקלתם בבעיה? דברו איתי</h2>
@@ -101,8 +100,7 @@ export default function Accessibility() {
 
           <h2>Known limitations</h2>
           <p>
-            Some works are client videos that may not have captions yet, and videos embedded from YouTube or Vimeo
-            play in those sites’ players. If you need captions, a transcript or a description of any work, contact
+            Some works are client videos that may not have captions yet, and Odd or Pair plays in Vimeo’s player. If you need captions, a transcript or a description of any work, contact
             me and I will provide it.
           </p>
 

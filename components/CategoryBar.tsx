@@ -1,18 +1,18 @@
 "use client";
 import { motion } from "motion/react";
-import { categories, featuredWorks, works, type Filter } from "@/content/works";
+import { categories, works, type Category } from "@/content/works";
 
-const count = (id: Filter) => (id === "featured" ? featuredWorks.length : works.filter((w) => w.category === id).length);
-const used = [{ id: "featured" as const, label: "Featured" }, ...categories].filter((c) => count(c.id) > 0);
+const count = (id: Category) => works.filter((w) => w.category === id).length;
+const used = categories.filter((c) => count(c.id) > 0);
 
 type Props = {
   show: boolean;
-  active: Filter | null;
-  onSelect: (c: Filter | null) => void;
+  active: Category | null;
+  onSelect: (c: Category | null) => void;
 };
 
 export default function CategoryBar({ show, active, onSelect }: Props) {
-  const item = (id: Filter | null, label: string, n: number) => {
+  const item = (id: Category | null, label: string, n: number) => {
     const on = active === id;
     return (
       <button

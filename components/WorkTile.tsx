@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState, type Ref } from "react";
 import { motion } from "motion/react";
-import { categoryLabel, linkSite, type Work } from "@/content/works";
+import { categoryLabel, usesAi, type Work } from "@/content/works";
 import { useMotionPaused } from "./motion";
+import type { Cell } from "./packCollage";
 
 const span: Record<Work["size"], string> = {
   small: "",
@@ -11,9 +12,9 @@ const span: Record<Work["size"], string> = {
   big: "col-span-2 row-span-2",
 };
 
-type Props = { work: Work; onOpen: (w: Work) => void; active: boolean; /** Lets AnimatePresence measure the tile as it leaves. */ ref?: Ref<HTMLElement> };
+type Props = { work: Work; /** Its place on the grid; without one, CSS places it by size. */ cell?: Cell; onOpen: (w: Work) => void; active: boolean; /** Lets AnimatePresence measure the tile as it leaves. */ ref?: Ref<HTMLElement> };
 
-export default function WorkTile({ work, onOpen, active, ref: tileRef }: Props) {
+export default function WorkTile({ work, cell, onOpen, active, ref: tileRef }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -44,14 +45,14 @@ export default function WorkTile({ work, onOpen, active, ref: tileRef }: Props) 
     if (src && !paused) ref.current?.play().catch(() => {});
   }, [src, paused]);
 
-  const site = work.link ? linkSite(work.link) : null;
-  const ai = work.ai ? [work.ai].flat() : [];
+  const ai = usesAi(work.slug);
   const shared = {
     layout: "position" as const,
     variants: { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } } },
     // Filtered out: a plain fade while the rest close the gap.
     exit: { opacity: 0, transition: { duration: 0.3 } },
-    className: `tile group relative overflow-hidden bg-neutral-950 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white ${span[work.size]}`,
+    className: `tile group relative overflow-hidden bg-neutral-950 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white ${cell ? "" : span[work.size]}`,
+    style: cell && { gridColumn: `${cell.x + 1} / span ${cell.w}`, gridRow: `${cell.y + 1} / span ${cell.h}` },
   };
 
   const body = (
@@ -77,11 +78,11 @@ export default function WorkTile({ work, onOpen, active, ref: tileRef }: Props) 
           <p className="mt-0.5 text-[12px] leading-snug text-white/80">{work.description}</p>
         </div>
         {/* Holds the badge's place so the caption text never runs under it. */}
-        {ai.length > 0 && <span className="invisible"><AiBadges labels={ai} /></span>}
+        {ai && <span className="invisible"><AiBadge /></span>}
       </div>
-      {ai.length > 0 && (
+      {ai && (
         <div className="pointer-events-none absolute bottom-2 right-2 md:bottom-3 md:right-3">
-          <AiBadges labels={ai} />
+          <AiBadge />
         </div>
       )}
       {work.cue && (
@@ -113,41 +114,22 @@ export default function WorkTile({ work, onOpen, active, ref: tileRef }: Props) 
     </>
   );
 
-  // A post on another site opens there, in a new tab; everything else plays in the popup.
-  if (work.link)
-    return (
-      <motion.a
-        {...shared}
-        ref={tileRef as Ref<HTMLAnchorElement>}
-        href={work.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${work.cue ? `${work.cue}: ` : ""}${work.title} — ${work.description}${work.highlight ? ` · ${work.highlight.text}` : ""}${ai.length ? ` · ${ai.join(", ")}` : ""} (opens ${site} in a new tab)`}
-      >
-        {body}
-      </motion.a>
-    );
-
+  // Every work plays in the popup: a tile never leads to another site or app.
   return (
-    <motion.button {...shared} ref={tileRef as Ref<HTMLButtonElement>} type="button" onClick={() => onOpen(work)} aria-label={`${work.cue ? `${work.cue}: ` : ""}${work.title} — ${work.description}${work.highlight ? ` · ${work.highlight.text}` : ""}${ai.length ? ` · ${ai.join(", ")}` : ""}`}>
+    <motion.button {...shared} ref={tileRef as Ref<HTMLButtonElement>} type="button" onClick={() => onOpen(work)} aria-label={`${work.cue ? `${work.cue}: ` : ""}${work.title} — ${work.description}${work.highlight ? ` · ${work.highlight.text}` : ""}${ai ? " · Made with AI" : ""}`}>
       {body}
     </motion.button>
   );
 }
 
-/** Marks work where AI is the craft itself, in the same quiet style as the
- *  views/award tags: one small pill per label, stacked in the corner. */
-function AiBadges({ labels }: { labels: string[] }) {
+/** Marks work made with AI: same style as the views/award tags, a size up. */
+function AiBadge() {
   return (
-    <span aria-hidden className="flex shrink-0 flex-col items-end gap-1">
-      {labels.map((l) => (
-        <span key={l} className="flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 text-[11px] font-medium leading-none tracking-tight text-white backdrop-blur-sm">
-          <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
-            <path d="M6 0c.4 2.9 1.6 4.6 6 6-4.4 1.4-5.6 3.1-6 6-.4-2.9-1.6-4.6-6-6 4.4-1.4 5.6-3.1 6-6Z" />
-          </svg>
-          {l}
-        </span>
-      ))}
+    <span aria-hidden className="flex shrink-0 items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[15px] font-semibold leading-none tracking-tight text-white backdrop-blur-sm">
+      <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor">
+        <path d="M6 0c.4 2.9 1.6 4.6 6 6-4.4 1.4-5.6 3.1-6 6-.4-2.9-1.6-4.6-6-6 4.4-1.4 5.6-3.1 6-6Z" />
+      </svg>
+      AI
     </span>
   );
 }
